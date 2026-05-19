@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   deploy-preview:
-    if: github.event.action != 'closed'
+    if: github.event.action != 'closed' && github.repository == 'matthewpersico/matthewpersico.github.io'
     runs-on: ubuntu-latest
     concurrency:
       group: pr-preview-deploy-${{ github.event.pull_request.number }}
@@ -32,7 +32,7 @@ jobs:
           # Override baseurl for the preview path
           @"
           url: "https://blog.matthewpersico.com"
-          baseurl: "/previews/pr-${{ github.event.pull_request.number }}"
+          baseurl: "/${{ github.event.repository.name }}/previews/pr-${{ github.event.pull_request.number }}"
           "@ | Set-Content -Path /tmp/_config_preview.yml
 
           bundle exec jekyll build --config _config.yml,/tmp/_config_preview.yml --destination ./_site_preview
@@ -51,7 +51,8 @@ jobs:
         with:
           script: |
             const prNumber = context.payload.pull_request.number;
-            const previewUrl = `https://blog.matthewpersico.com/previews/pr-${prNumber}/`;
+            const repo = context.repo.repo;
+            const previewUrl = `https://blog.matthewpersico.com/${repo}/previews/pr-${prNumber}/`;
             const marker = '';
             const body =
               `${marker}\n` +

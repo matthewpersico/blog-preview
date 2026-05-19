@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   deploy:
+    if: github.repository == 'matthewpersico/matthewpersico.github.io'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
